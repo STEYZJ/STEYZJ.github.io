@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
       content="Kyabia / STEYZJ 的个人主页，关注 AI 研究工具、多智能体系统与高光谱图像分类。"
@@ -17,6 +18,19 @@
     <meta property="og:image" content="https://avatars.githubusercontent.com/u/106792554?v=4" />
     <link rel="icon" href="https://github.githubassets.com/favicons/favicon.svg" />
     <title>Kyabia / STEYZJ</title>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("steyzj-ui-theme");
+          var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var dark = stored === "dark" || ((!stored || stored === "system") && prefersDark);
+          document.documentElement.classList.toggle("dark", dark);
+          document.documentElement.style.colorScheme = dark ? "dark" : "light";
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", dark ? "#000000" : "#ffffff");
+        } catch (error) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
